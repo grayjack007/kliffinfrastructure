@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional ICT infrastructure services in Ghana. CCTV installation, fiber optic work, network setup, Starlink, UPS, and computer/printer services.">
+    <meta name="keywords" content="ICT services Ghana, CCTV installation, fiber optic, network setup, Starlink, UPS installation, computer repair">
+    <meta name="author" content="Kliff Infrastructure & Technology Company">
+    <title>Our Services | Kliff Infrastructure</title>
+    
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .services-hero {
+            background: linear-gradient(135deg, #0a2647 0%, #1a3a5f 100%);
+            padding: 140px 0 60px;
+            color: white;
+            text-align: center;
+        }
+        .services-hero h1 { font-size: 2.8rem; margin-bottom: 16px; }
+        .services-hero h1 span { color: var(--accent-gold); }
+        .services-hero p { max-width: 600px; margin: 0 auto; opacity: 0.9; font-size: 1.1rem; }
+        
+        .services-grid-full {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .service-card-full {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-light);
+        }
+        .service-card-full:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-gold);
+        }
+        .service-card-full .service-image {
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .service-card-full .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .service-card-full:hover .service-image img {
+            transform: scale(1.05);
+        }
+        .service-card-full .service-image .icon-overlay {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+        /* SVG Icon inside overlay */
+        .service-card-full .service-image .icon-overlay svg {
+            width: 28px;
+            height: 28px;
+        }
+        .service-card-full .service-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card-full .service-content h3 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        .service-card-full .service-content p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+        .service-card-full .service-content .features-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 15px;
+            margin: 10px 0 20px;
+        }
+        .service-card-full .service-content .features-list li {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .service-card-full .service-content .features-list li i {
+            color: var(--accent-gold);
+            font-size: 0.7rem;
+        }
+        .service-card-full .service-content .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+        .service-card-full .service-content .btn-link:hover {
+            color: var(--accent-gold-dark);
+            gap: 12px;
+        }
+        
+        .service-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.3);
+            font-size: 4rem;
+        }
+        .service-image-placeholder svg {
+            width: 80px;
+            height: 80px;
+        }
+        
+        .why-section {
+            background: var(--primary-blue);
+            padding: 60px 0;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .why-item {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s;
+        }
+        .why-item:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+        .why-item i {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+        .why-item h4 { color: var(--primary-blue); margin-bottom: 8px; }
+        .why-item p { color: var(--text-gray); font-size: 0.9rem; }
+        
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+            color: white;
+            text-align: center;
+            border-radius: 24px;
+            padding: 50px;
+            margin: 40px 0;
+        }
+        .cta-banner h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .cta-banner .btn { background: white; color: var(--primary-blue); }
+        .cta-banner .btn:hover { background: var(--accent-gold); color: var(--primary-blue); }
+        
+        @media (max-width: 768px) {
+            .services-hero h1 { font-size: 2rem; }
+            .services-grid-full { grid-template-columns: 1fr; }
+            .service-card-full .service-content .features-list { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr 1fr; }
+            .cta-banner { padding: 30px; }
+            .cta-banner h3 { font-size: 1.4rem; }
+        }
+        @media (max-width: 480px) {
+            .why-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <span class="klif">KLIFF </span><span class="ftc">INFRASTRUCTURE</span>
+        </a>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html" class="active">Services <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="services/cctv.html">CCTV Installation</a></li>
+                    <li><a href="services/fiber.html">Fiber Optic Work</a></li>
+                    <li><a href="services/network.html">Network Installation</a></li>
+                    <li><a href="services/starlink.html">Starlink Installation</a></li>
+                    <li><a href="services/computer-printer.html">Computer & Printer</a></li>
+                    <li><a href="services/ups.html">UPS Installation</a></li>
+                </ul>
+            </li>
+            <li><a href="../projects.html">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html" class="nav-cta">Get Quote</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="services-hero">
+    <div class="container">
+        <h1>Our <span>Services</span></h1>
+        <p>Comprehensive ICT infrastructure solutions tailored to your needs — residential, commercial, or industrial</p>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="section" style="padding-top: 40px;">
+    <div class="container">
+        <div class="services-grid-full">
+
+            <!-- CCTV Installation -->
+            <a href="services/cctv.html" class="service-card-full">
+                <div class="service-image">
+                    <img src="images/CCTV/cctv-zem.jpg" alt="CCTV Installation" onerror="this.querySelector('.service-image-placeholder')?.style.display='flex'">
+                    <div class="service-image-placeholder" style="display:none;">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <rect x="20" y="35" width="50" height="35" rx="6" fill="#E8B931"/>
+                            <circle cx="45" cy="52" r="12" fill="#0A2647"/>
+                            <circle cx="45" cy="52" r="5" fill="#E8B931"/>
+                            <circle cx="62" cy="42" r="3" fill="#E8B931"/>
+                            <rect x="35" y="70" width="20" height="5" rx="2" fill="#E8B931"/>
+                            <circle cx="28" cy="42" r="2" fill="#FF4444"/>
+                        </svg>
+                    </div>
+                    <div class="icon-overlay">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <rect x="20" y="35" width="50" height="35" rx="6" fill="#0A2647"/>
+                            <circle cx="45" cy="52" r="12" fill="#E8B931"/>
+                            <circle cx="45" cy="52" r="5" fill="#0A2647"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>CCTV Installation</h3>
+                    <p>Professional surveillance system installation for homes, offices, shops, and industrial facilities.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> HD/IP Cameras</li>
+                        <li><i class="fas fa-check"></i> NVR/DVR Setup</li>
+                        <li><i class="fas fa-check"></i> Remote Access</li>
+                        <li><i class="fas fa-check"></i> 30-Day Storage</li>
+                    </ul>
+                    <span class="btn-link">Learn More →</span>
+                </div>
+            </a>
+
+            <!-- Fiber Optic Work -->
+            <a href="services/fiber.html" class="service-card-full">
+                <div class="service-image">
+                    <img src="images/Fiber Optics/fiberoptic-fusion-splicing.jpg" alt="Fiber Optic Work" onerror="this.querySelector('.service-image-placeholder')?.style.display='flex'">
+                    <div class="service-image-placeholder" style="display:none;">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <path d="M15 50 C15 30,35 25,50 35 C65 45,75 40,85 50" stroke="#E8B931" stroke-width="4" fill="none"/>
+                            <rect x="10" y="44" width="8" height="12" rx="2" fill="#0A2647" stroke="#E8B931" stroke-width="1.5"/>
+                            <rect x="82" y="44" width="8" height="12" rx="2" fill="#0A2647" stroke="#E8B931" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="icon-overlay">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <path d="M15 50 C15 30,35 25,50 35 C65 45,75 40,85 50" stroke="#0A2647" stroke-width="3" fill="none"/>
+                            <rect x="10" y="44" width="8" height="12" rx="2" fill="#E8B931"/>
+                            <rect x="82" y="44" width="8" height="12" rx="2" fill="#E8B931"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>Fiber Optic Cable Work</h3>
+                    <p>Professional fiber laying, splicing, termination, and OTDR testing for high-speed connectivity.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> FTTH/FTTB</li>
+                        <li><i class="fas fa-check"></i> Fusion Splicing</li>
+                        <li><i class="fas fa-check"></i> OTDR Testing</li>
+                        <li><i class="fas fa-check"></i> Aerial/Trenching</li>
+                    </ul>
+                    <span class="btn-link">Learn More →</span>
+                </div>
+            </a>
+
+            <!-- Network Installation -->
+            <a href="services/network.html" class="service-card-full">
+                <div class="service-image">
+                    <img src="images/Network/network 0.jpg" alt="Network Installation" onerror="this.querySelector('.service-image-placeholder')?.style.display='flex'">
+                    <div class="service-image-placeholder" style="display:none;">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="50" r="30" stroke="#E8B931" stroke-width="2.5" fill="none"/>
+                            <circle cx="50" cy="35" r="3" fill="#0A2647" stroke="#E8B931"/>
+                            <circle cx="65" cy="50" r="3" fill="#0A2647" stroke="#E8B931"/>
+                            <circle cx="35" cy="55" r="3" fill="#0A2647" stroke="#E8B931"/>
+                        </svg>
+                    </div>
+                    <div class="icon-overlay">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="50" r="25" stroke="#0A2647" stroke-width="2" fill="none"/>
+                            <circle cx="50" cy="35" r="2.5" fill="#E8B931"/>
+                            <circle cx="65" cy="50" r="2.5" fill="#E8B931"/>
+                            <circle cx="35" cy="55" r="2.5" fill="#E8B931"/>
+                            <line x1="50" y1="37" x2="63" y2="48" stroke="#E8B931" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>Network Installation</h3>
+                    <p>Structured cabling, switch/AP configuration, WiFi optimization, and VLAN setup.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Structured Cabling</li>
+                        <li><i class="fas fa-check"></i> Switch & AP Config</li>
+                        <li><i class="fas fa-check"></i> WiFi Optimization</li>
+                        <li><i class="fas fa-check"></i> VLAN Setup</li>
+                    </ul>
+                    <span class="btn-link">Learn More →</span>
+                </div>
+            </a>
+
+            <!-- Starlink Installation -->
+            <a href="services/starlink.html" class="service-card-full">
+                <div class="service-image">
+                    <img src="images/Starlink/Starlink_dish_2.webp" alt="Starlink Installation" onerror="this.querySelector('.service-image-placeholder')?.style.display='flex'">
+                    <div class="service-image-placeholder" style="display:none;">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <ellipse cx="50" cy="40" rx="28" ry="12" fill="#0A2647" stroke="#E8B931" stroke-width="2"/>
+                            <circle cx="50" cy="40" r="4" fill="#E8B931"/>
+                            <rect x="46" y="52" width="8" height="25" rx="2" fill="#E8B931"/>
+                            <rect x="42" y="74" width="16" height="5" rx="2" fill="#0A2647"/>
+                        </svg>
+                    </div>
+                    <div class="icon-overlay">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <ellipse cx="50" cy="40" rx="22" ry="10" fill="#0A2647" stroke="#E8B931" stroke-width="2"/>
+                            <circle cx="50" cy="40" r="3" fill="#E8B931"/>
+                            <rect x="47" y="50" width="6" height="18" rx="1.5" fill="#E8B931"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>Starlink Installation</h3>
+                    <p>Professional Starlink satellite internet setup — dish mounting, cable routing, and configuration.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Dish Mounting</li>
+                        <li><i class="fas fa-check"></i> Cable Routing</li>
+                        <li><i class="fas fa-check"></i> Router Config</li>
+                        <li><i class="fas fa-check"></i> Signal Optimization</li>
+                    </ul>
+                    <span class="btn-link">Learn More →</span>
+                </div>
+            </a>
+
+            <!-- Computer & Printer Installation -->
+            <a href="services/computer-printer.html" class="service-card-full">
+                <div class="service-image">
+                    <img src="images/Computer_Printer/computers-office.jpeg" alt="Computer & Printer" onerror="this.querySelector('.service-image-placeholder')?.style.display='flex'">
+                    <div class="service-image-placeholder" style="display:none;">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <rect x="20" y="25" width="45" height="32" rx="4" fill="#0A2647" stroke="#E8B931" stroke-width="2"/>
+                            <rect x="68" y="30" width="20" height="20" rx="3" fill="#0A2647" stroke="#E8B931" stroke-width="2"/>
+                            <rect x="72" y="22" width="12" height="10" rx="1" fill="#E8B931" opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <div class="icon-overlay">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <rect x="20" y="25" width="40" height="28" rx="3" fill="#0A2647" stroke="#E8B931" stroke-width="2"/>
+                            <rect x="24" y="29" width="32" height="20" rx="2" fill="#1a3a5f"/>
+                            <rect x="62" y="30" width="18" height="18" rx="2" fill="#0A2647" stroke="#E8B931" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>Computer & Printer</h3>
+                    <p>Hardware setup, driver installation, and network printing solutions for homes and businesses.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Computer Setup</li>
+                        <li><i class="fas fa-check"></i> Printer Installation</li>
+                        <li><i class="fas fa-check"></i> Driver Updates</li>
+                        <li><i class="fas fa-check"></i> Network Printing</li>
+                    </ul>
+                    <span class="btn-link">Learn More →</span>
+                </div>
+            </a>
+
+            <!-- UPS Installation -->
+            <a href="services/ups.html" class="service-card-full">
+                <div class="service-image">
+                    <img src="images/UPS/UPS 1.jpg" alt="UPS Installation" onerror="this.querySelector('.service-image-placeholder')?.style.display='flex'">
+                    <div class="service-image-placeholder" style="display:none;">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <rect x="25" y="30" width="50" height="45" rx="6" fill="#0A2647" stroke="#E8B931" stroke-width="2"/>
+                            <rect x="35" y="38" width="30" height="15" rx="2" fill="#1a3a5f"/>
+                            <circle cx="50" cy="62" r="4" fill="#E8B931"/>
+                            <path d="M50 30 L50 22" stroke="#E8B931" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="icon-overlay">
+                        <svg viewBox="0 0 100 100" fill="none">
+                            <rect x="25" y="30" width="44" height="40" rx="5" fill="#0A2647" stroke="#E8B931" stroke-width="2"/>
+                            <rect x="33" y="38" width="28" height="12" rx="2" fill="#1a3a5f"/>
+                            <circle cx="47" cy="55" r="3" fill="#E8B931"/>
+                            <path d="M47 30 L47 23" stroke="#E8B931" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="service-content">
+                    <h3>UPS Installation</h3>
+                    <p>Professional uninterruptible power supply installation, battery configuration, and load testing.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> UPS Sizing</li>
+                        <li><i class="fas fa-check"></i> Battery Config</li>
+                        <li><i class="fas fa-check"></i> Load Testing</li>
+                        <li><i class="fas fa-check"></i> Surge Protection</li>
+                    </ul>
+                    <span class="btn-link">Learn More →</span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-section">
+    <div class="container">
+        <h2 class="section-title" style="color: aliceblue;">Why Choose <span>Kliff Infrastructure</span></h2>
+        <p class="section-subtitle" style="color: aliceblue;">We deliver top efficiency, fair pricing, and satisfactory work</p>
+        <div class="why-grid">
+            <div class="why-item">
+                <i class="fas fa-bolt"></i>
+                <h4>Top Efficiency</h4>
+                <p>We value your time and deliver on schedule</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-tag"></i>
+                <h4>Fair Pricing</h4>
+                <p>Transparent, competitive, no hidden costs</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-thumbs-up"></i>
+                <h4>Satisfactory Work</h4>
+                <p>Quality guaranteed with 90-day warranty</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Regulatory Compliance</h4>
+                <p>Data Protection, EPA, GRA compliant</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-certificate"></i>
+                <h4>Certified Technicians</h4>
+                <p>CCNA, CFOT, CompTIA certified</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-clock"></i>
+                <h4>24/7 Emergency Support</h4>
+                <p>Gold clients get round-the-clock support</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<div class="container">
+    <div class="cta-banner">
+        <h3>Ready to Get Started?</h3>
+        <p>Contact us today for a free consultation and detailed quotation within 24 hours.</p>
+        <a href="contact.html" class="btn">Request Free Quote →</a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Kliff Inf.</h4>
+                <p>Professional ICT infrastructure services with guaranteed quality, fair pricing, and regulatory compliance.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <a href="services/cctv.html">CCTV Installation</a>
+                <a href="services/fiber.html">Fiber Optic</a>
+                <a href="services/network.html">Network Setup</a>
+                <a href="services/starlink.html">Starlink</a>
+                <a href="services/ups.html">UPS Installation</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="tel:0554850876">📞 055-485-0876</a>
+                <a href="mailto:klifftc@gmail.com">✉️ klifftc@gmail.com</a>
+                <a href="#">📍 Takoradi & Accra, Ghana</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Kliff Infrastructure & Technology Company. All rights reserved. | Registered in Ghana</p>
+        </div>
+    </div>
+</footer>
+
+<div class="floating-contact">
+    <a href="tel:0554850876"><i class="fas fa-phone-alt"></i></a>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
