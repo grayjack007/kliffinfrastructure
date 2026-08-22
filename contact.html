@@ -32,7 +32,7 @@
             background: var(--primary-blue);
         }
         .handshake-image {
-           width: 100%;
+            width: 100%;
             height: 100%;
             object-fit: cover;
             opacity: 0.6;
@@ -230,7 +230,7 @@
                     <li><a href="services/ups.html">UPS Installation</a></li>
                 </ul>
             </li>
-            <li><a href="../projects.html">Projects</a></li>
+            <li><a href="projects.html">Projects</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="contact.html" class="active">Contact</a></li>
             <li><a href="contact.html" class="nav-cta">Get Quote</a></li>
@@ -307,30 +307,43 @@
         <div class="contact-form">
             <h3>Send Us a Message</h3>
             <div id="formStatus" class="status-message"></div>
-            <form id="contactForm">
+            
+            <!-- ========================================== -->
+            <!-- NETLIFY FORM - FIXED VERSION                -->
+            <!-- ========================================== -->
+            <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <!-- Required hidden field for Netlify -->
+                <input type="hidden" name="form-name" value="contact">
+                
+                <!-- Honeypot field to prevent spam (hidden from users) -->
+                <div style="position: absolute; left: -9999px; top: -9999px;">
+                    <label for="bot-field">Don't fill this if you're human:</label>
+                    <input type="text" name="bot-field" id="bot-field">
+                </div>
+                
                 <div class="form-group">
-                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="text" id="name" name="name" placeholder="Full Name" required>
                 </div>
                 <div class="form-group">
-                    <input type="email" id="email" placeholder="Email Address" required>
+                    <input type="email" id="email" name="email" placeholder="Email Address" required>
                 </div>
                 <div class="form-group">
-                    <input type="tel" id="phone" placeholder="Phone Number" required>
+                    <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
                 </div>
                 <div class="form-group">
-                    <select id="service" required>
+                    <select id="service" name="service" required>
                         <option value="">Select Service</option>
-                        <option>CCTV Installation</option>
-                        <option>Fiber Optic Work</option>
-                        <option>Network Installation</option>
-                        <option>Starlink Installation</option>
-                        <option>UPS Installation</option>
-                        <option>Computer & Printer</option>
-                        <option>General Inquiry</option>
+                        <option value="CCTV Installation">CCTV Installation</option>
+                        <option value="Fiber Optic Work">Fiber Optic Work</option>
+                        <option value="Network Installation">Network Installation</option>
+                        <option value="Starlink Installation">Starlink Installation</option>
+                        <option value="UPS Installation">UPS Installation</option>
+                        <option value="Computer & Printer">Computer & Printer</option>
+                        <option value="General Inquiry">General Inquiry</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <textarea id="message" rows="4" placeholder="Tell us about your project..." required></textarea>
+                    <textarea id="message" name="message" rows="4" placeholder="Tell us about your project..." required></textarea>
                 </div>
                 <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;">
                     <span id="btnText">Send Message</span>
@@ -401,7 +414,9 @@
 
 <script src="js/main.js"></script>
 <script>
-    // Contact form handler
+    // ==========================================
+    // NETLIFY FORM HANDLER - FIXED VERSION
+    // ==========================================
     const contactForm = document.getElementById('contactForm');
     const submitBtn = document.getElementById('submitBtn');
     const btnText = document.getElementById('btnText');
@@ -430,7 +445,7 @@
         const service = document.getElementById('service').value;
         const message = document.getElementById('message').value.trim();
 
-        // Validation
+        // Client-side validation
         if (!name || !email || !phone || !service || !message) {
             showStatus('Please fill in all fields', 'error');
             return;
@@ -450,17 +465,39 @@
         btnIcon.style.display = 'none';
         btnSpinner.style.display = 'inline';
 
-        // Simulate form submission
-        setTimeout(() => {
+        // Build FormData for Netlify
+        const formData = new FormData();
+        formData.append('form-name', 'contact');
+        formData.append('name', name);
+        formData.append('email', email);
+        formData.append('phone', phone);
+        formData.append('service', service);
+        formData.append('message', message);
+
+        // Send to Netlify
+        fetch('/', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (response.ok) {
+                contactForm.reset();
+                successModal.style.display = 'flex';
+                showStatus('Message sent successfully! We\'ll get back to you soon.', 'success');
+            } else {
+                throw new Error('Form submission failed');
+            }
+        })
+        .catch(error => {
+            console.error('Netlify form error:', error);
+            showStatus('Failed to send message. Please call 055-485-0876 for immediate assistance.', 'error');
+        })
+        .finally(() => {
             submitBtn.disabled = false;
             btnText.style.display = 'inline';
             btnIcon.style.display = 'inline';
             btnSpinner.style.display = 'none';
-            
-            contactForm.reset();
-            successModal.style.display = 'flex';
-            showStatus('Message sent successfully! We\'ll get back to you soon.', 'success');
-        }, 1500);
+        });
     });
 
     // Close modal when clicking outside
