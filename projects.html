@@ -147,9 +147,6 @@
             line-height: 1.6;
         }
         
-        /* ============================================
-           PROJECT STATS - CENTERED WITH NUMBERS ABOVE
-           ============================================ */
         .project-content .project-stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
@@ -302,6 +299,43 @@
             font-size: 4rem;
             color: var(--accent-gold);
             margin-bottom: 20px;
+        }
+        
+        /* ============================================
+           MORE PROJECTS NOTE - PROPERLY POSITIONED
+           ============================================ */
+        .more-projects-note {
+            text-align: center;
+            margin-top: 50px;
+            padding: 35px 25px;
+            background: var(--light-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .more-projects-note .dots-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            display: block;
+            letter-spacing: 8px;
+        }
+        .more-projects-note p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            margin: 0;
+            line-height: 1.7;
+        }
+        .more-projects-note .sub-text {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-top: 12px;
+        }
+        .more-projects-note .sub-text i {
+            color: var(--accent-gold);
+            margin-right: 5px;
         }
         
         .cta-section {
@@ -482,6 +516,7 @@
             .project-modal .modal-body .info-grid { grid-template-columns: 1fr; }
             .cta-section { padding: 30px; }
             .filter-btn { padding: 6px 14px; margin: 3px 5px; font-size: 0.8rem; }
+            .more-projects-note { padding: 25px 15px; margin-top: 30px; }
         }
     </style>
 </head>
@@ -538,8 +573,9 @@
     </div>
 </section>
 
-<!-- Projects Grid -->
-<!-- Projects Grid -->
+<!-- ========================================== -->
+<!-- PROJECTS GRID                              -->
+<!-- ========================================== -->
 <section class="section" style="padding-top: 20px;">
     <div class="container">
         <div class="projects-grid" id="projectsGrid">
@@ -547,19 +583,22 @@
         </div>
         
         <!-- ========================================== -->
-        <!-- NOTE: MORE PROJECTS NOT LISTED             -->
+        <!-- MORE PROJECTS NOTE (EXACTLY AS SCREENSHOT) -->
         <!-- ========================================== -->
-        <div style="text-align: center; margin-top: 50px; padding: 30px 20px; background: var(--light-bg); border-radius: 16px; border: 1px solid var(--border-light);">
-            <i class="fas fa-ellipsis-h" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 10px; display: block;"></i>
-            <p style="color: var(--text-gray); font-size: 1rem; margin: 0;">
+        <div class="more-projects-note">
+            <span class="dots-icon">⋯</span>
+            <p>
                 <strong>And several other projects</strong> — these are the key projects we've completed. 
-                We have successfully delivered numerous other CCTV installations, network setups, fibre-optic cabling, and maintenance services across Ghana.
+                We have successfully delivered numerous other CCTV installations, network setups, 
+                fiber optic cabling, and maintenance services across Ghana.
             </p>
-            <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 10px;">
-                <i class="fas fa-phone-alt" style="color: var(--accent-gold);"></i> 
+            <p class="sub-text">
+                <i class="fas fa-phone-alt"></i> 
                 Contact us to learn more about our completed projects and how we can help with yours.
             </p>
-            <a href="contact.html" class="btn btn-primary" style="margin-top: 15px;">Request Project Details →</a>
+            <a href="contact.html" class="btn btn-primary" style="margin-top: 15px; display: inline-block;">
+                Request Project Details →
+            </a>
         </div>
     </div>
 </section>
@@ -598,8 +637,8 @@
                 <h4>Quick Links</h4>
                 <a href="index.html">Home</a>
                 <a href="services.html">Services</a>
-                <a href="about.html">About</a>
                 <a href="projects.html">Projects</a>
+                <a href="about.html">About</a>
                 <a href="contact.html">Contact</a>
             </div>
             <div class="footer-col">
@@ -626,7 +665,6 @@
 <div class="floating-contact">
     <a href="tel:0554850876"><i class="fas fa-phone-alt"></i></a>
 </div>
-
 <script>
     // Mobile menu toggle
     const menuToggle = document.getElementById('menuToggle');
@@ -908,7 +946,7 @@
                 "Professional, labelled installation"
             ],
             testimonial: "Kliff Infrastructure delivered a professional solution. The installation was neat and the system works perfectly.",
-            testimonialAuthor: "Workshop Manager"
+            testimonialAuthor: "Emmanuel Ebu Awuakye, IT Manager (Twyford International)"
         },
 
         // === PROJECT 7: KEDA GH CERAMICS - COMPUTER MANAGEMENT ===
@@ -967,6 +1005,7 @@
         racks: 147,
         switches: 154,
         odfs: 236,
+        accessPoints: 512,
         fiberCables: "N/A",
         ethernetCables: "N/A",
         powerCables: "N/A"
