@@ -301,9 +301,6 @@
             margin-bottom: 20px;
         }
         
-        /* ============================================
-           MORE PROJECTS NOTE - PROPERLY POSITIONED
-           ============================================ */
         .more-projects-note {
             text-align: center;
             margin-top: 50px;
@@ -573,18 +570,14 @@
     </div>
 </section>
 
-<!-- ========================================== -->
-<!-- PROJECTS GRID                              -->
-<!-- ========================================== -->
+<!-- Projects Grid -->
 <section class="section" style="padding-top: 20px;">
     <div class="container">
         <div class="projects-grid" id="projectsGrid">
             <!-- Projects loaded by JavaScript -->
         </div>
         
-        <!-- ========================================== -->
-        <!-- MORE PROJECTS NOTE (EXACTLY AS SCREENSHOT) -->
-        <!-- ========================================== -->
+        <!-- More Projects Note -->
         <div class="more-projects-note">
             <span class="dots-icon">⋯</span>
             <p>
@@ -665,6 +658,7 @@
 <div class="floating-contact">
     <a href="tel:0554850876"><i class="fas fa-phone-alt"></i></a>
 </div>
+
 <script>
     // Mobile menu toggle
     const menuToggle = document.getElementById('menuToggle');
@@ -681,10 +675,10 @@
     });
 
     // ============================================
-    // PROJECT DATA - Add your projects here
-    // Each project can have MULTIPLE categories
+    // PROJECT DATA - ALL 8 PROJECTS
     // ============================================
     const projects = [
+
         // === PROJECT 1: BEREA ACADEMY (NETWORK) ===
         {
             id: 1,
@@ -727,7 +721,7 @@
             testimonial: "Kliff Infrastructure transformed our campus connectivity. The WiFi is now fast, reliable, and secure.",
             testimonialAuthor: "School Administrator, Berea Academy"
         },
-        
+
         // === PROJECT 2: MOULD REPAIR FACTORY (CCTV + NETWORK + FIBER) ===
         {
             id: 2,
@@ -794,9 +788,9 @@
                 fiberLength: "670m"
             },
             features: [
-                "34 HikVision HD Cameras with night vision",
+                "36 HikVision HD Cameras with night vision",
                 "4 Huawei enterprise switches",
-                "500m fiber optic backbone cabling",
+                "670m fiber optic backbone cabling",
                 "VLAN configuration for network segmentation",
                 "Centralized NVR with 60-day storage"
             ],
@@ -818,7 +812,7 @@
                 "Remote access for security monitoring"
             ],
             testimonial: "Kliff Infrastructure delivered exceptional service. The installation was professional and completed on schedule.",
-            testimonialAuthor: "Emmanuel Dominic Nyarko, IT Supervisor (Former)(Twyford International)"
+            testimonialAuthor: "Emmanuel Dominic Nyarko, IT Supervisor (Former) - Twyford International"
         },
 
         // === PROJECT 4: NEW STONE CRUSHER WORKSHOP (CCTV + NETWORK + FIBER) ===
@@ -833,14 +827,14 @@
             description: "Extended network via fiber optic cable from initial point to destined point for network coverage, pulled power cable from UPS connection point to power the switch. Mounted 9U-rack to hold ODF and switch.",
             stats: {
                 cameras: 12,
+                switches: 1,
                 fiberLength: "520m",
                 splices: 12,
-                switch: 1,
                 terminationPoints: 12,
                 cabinetsInstalled: 1
             },
             features: [
-                "480m single-mode fiber optic cable",
+                "520m single-mode fiber optic cable",
                 "12 fusion splices with low-loss connections",
                 "12 termination points (SC connectors)",
                 "1 wall-mounted distribution cabinet",
@@ -863,7 +857,7 @@
                 "Scalable infrastructure for future expansion"
             ],
             testimonial: "The fiber optic installation was completed with precision. Our network is now faster and more reliable with enhanced security infrastructure.",
-            testimonialAuthor: "Emmanuel Ebu Awuakye, IT Manager (Twyford International)"
+            testimonialAuthor: "Emmanuel Ebu Awuakye, IT Manager - Twyford International"
         },
 
         // === PROJECT 5: HOME STARLINK INSTALLATION (STARLINK) ===
@@ -900,7 +894,7 @@
                 "Reliable network for work and entertainment"
             ],
             testimonial: "The Starlink satellite was installed and aligned appropriately. My home internet access is now faster and more dependable.",
-            testimonialAuthor: "Mr Lovelace Osei, Logistics Supervisor (Twyford International)"
+            testimonialAuthor: "Mr Lovelace Osei, Logistics Supervisor - Twyford International"
         },
 
         // === PROJECT 6: WOOD (SAWMILL) WORKSHOP (CCTV + NETWORK + FIBER) ===
@@ -946,7 +940,7 @@
                 "Professional, labelled installation"
             ],
             testimonial: "Kliff Infrastructure delivered a professional solution. The installation was neat and the system works perfectly.",
-            testimonialAuthor: "Emmanuel Ebu Awuakye, IT Manager (Twyford International)"
+            testimonialAuthor: "Emmanuel Ebu Awuakye, IT Manager - Twyford International"
         },
 
         // === PROJECT 7: KEDA GH CERAMICS - COMPUTER MANAGEMENT ===
@@ -968,7 +962,7 @@
             features: [
                 "Comprehensive computer inventory by department",
                 "User issue assessment and resolution planning",
-                "IT policies for computer and printer usage and maintenance, as well as Wi-Fi connectivity",
+                "IT policies for computer and printer usage, maintenance, and Wi-Fi connectivity",
                 "Staff training on basic desktop issues",
                 "Quarterly follow-up system established"
             ],
@@ -989,60 +983,59 @@
             ],
             testimonial: "The computer management project has significantly improved our IT efficiency.",
             testimonialAuthor: "Department Heads, KEDA GH Ceramics"
-        }
+        },
+
         // === PROJECT 8: KEDA GH CERAMICS - CCTV AND INFRASTRUCTURE MAINTENANCE ===
         {
-            id: 7,
-            title: "KEDA GH Ceramics - CCTV and Network Infrastructure Maintenance Project",
-            categories: ["network", "cctv"],
-            image: "images/projects/Computer.jpg",
+            id: 8,
+            title: "KEDA GH Ceramics - CCTV and Network Infrastructure Maintenance",
+            categories: ["cctv", "fiber", "network"],
+            image: "images/projects/CCTV Maintenance.jpg",
             date: "Quarterly Project - Yearly",
             location: "Aboadze, Takoradi",
             client: "KEDA GH Ceramics Ltd",
             description: "Comprehensive preventive maintenance on CCTV cameras, network racks, structured cabling (ethernet, fiber optic, power cables), ODFs, and switches. System-wide assessment, fault identification, repairs implemented, documentation delivered, and staff training provided.",
-    stats: {
-        cameras: 1035,
-        racks: 147,
-        switches: 154,
-        odfs: 236,
-        accessPoints: 512,
-        fiberCables: "N/A",
-        ethernetCables: "N/A",
-        powerCables: "N/A"
-    },
-    features: [
-        "Inspected 1,035 CCTV cameras across multiple facilities",
-        "Audited 147 network racks for cooling, cable management, and organization",
-        "Tested all structured cabling (ethernet, fiber optic, and power cables)",
-        "Inspected 236 Optical Distribution Frames (ODFs) for proper fiber management",
-        "Serviced 154 network switches for performance and reliability",
-        "Identified signal degradation, hardware failures, and cable damage",
-        "Implemented corrective actions and system optimization",
-        "Delivered documented maintenance reports to management",
-        "Trained staff on basic system monitoring and upkeep"
-    ],
-    challenges: [
-        "Large-scale operation spanning multiple facilities",
-        "Varied equipment ages and manufacturers",
-        "Hidden cable damage and terminations requiring detailed inspection",
-        "Limited downtime windows for maintenance",
-        "Documentation gaps from previous installations"
-    ],
-    solutions: [
-        "Phased maintenance approach to minimize disruption",
-        "Standardized testing and documentation procedures",
-        "Comprehensive cable testing using OTDR and cable testers",
-        "Detailed labeling and documentation for future reference",
-        "Staff training program for ongoing system monitoring"
-    ],
-    results: [
-        "Improved system reliability and reduced downtime",
-        "Enhanced camera coverage and image quality",
-        "Documented network infrastructure for future reference",
-        "Trained staff capable of basic troubleshooting",
-        "Extended lifespan of equipment through preventive maintenance",
-        "Clear roadmap for future upgrades and replacements"
-    ],
+            stats: {
+                cameras: 1035,
+                racks: 147,
+                switches: 154,
+                odfs: 236,
+                accessPoints: 512
+            },
+            features: [
+                "Inspected 1,035 CCTV cameras across multiple facilities",
+                "Audited 147 network racks for cooling, cable management, and organization",
+                "Tested all structured cabling (ethernet, fiber optic, and power cables)",
+                "Inspected 236 Optical Distribution Frames (ODFs) for proper fiber management",
+                "Serviced 154 network switches for performance and reliability",
+                "Serviced 512 network access points",
+                "Identified signal degradation, hardware failures, and cable damage",
+                "Implemented corrective actions and system optimization",
+                "Delivered documented maintenance reports to management",
+                "Trained staff on basic system monitoring and upkeep"
+            ],
+            challenges: [
+                "Large-scale operation spanning multiple facilities",
+                "Varied equipment ages and manufacturers",
+                "Hidden cable damage and terminations requiring detailed inspection",
+                "Limited downtime windows for maintenance",
+                "Documentation gaps from previous installations"
+            ],
+            solutions: [
+                "Phased maintenance approach to minimize disruption",
+                "Standardized testing and documentation procedures",
+                "Comprehensive cable testing using OTDR and cable testers",
+                "Detailed labeling and documentation for future reference",
+                "Staff training program for ongoing system monitoring"
+            ],
+            results: [
+                "Improved system reliability and reduced downtime",
+                "Enhanced camera coverage and image quality",
+                "Documented network infrastructure for future reference",
+                "Trained staff capable of basic troubleshooting",
+                "Extended lifespan of equipment through preventive maintenance",
+                "Clear roadmap for future upgrades and replacements"
+            ],
             testimonial: "The maintenance audit was thorough and professional. Our CCTV and network systems are now more reliable, and our staff can handle basic issues confidently.",
             testimonialAuthor: "Department Heads, KEDA GH Ceramics"
         }
@@ -1052,13 +1045,11 @@
     // FUNCTIONS - DO NOT EDIT BELOW THIS LINE
     // ============================================
 
-    // Function to check if project matches filter
     function projectMatchesFilter(project, filter) {
         if (filter === 'all') return true;
         return project.categories.includes(filter);
     }
 
-    // Function to render project cards
     function renderProjects(filter = 'all') {
         const grid = document.getElementById('projectsGrid');
         const filteredProjects = projects.filter(p => projectMatchesFilter(p, filter));
@@ -1075,37 +1066,49 @@
         }
         
         grid.innerHTML = filteredProjects.map(project => {
-            // Build stats HTML based on categories
             let statsHTML = '';
             
-            if (project.categories.includes('cctv')) {
+            // CCTV Stats
+            if (project.categories.includes('cctv') && project.stats.cameras) {
                 statsHTML += `
                     <div class="stat-item">
-                        <span class="stat-number">${project.stats.cameras || 0}</span>
+                        <span class="stat-number">${project.stats.cameras}</span>
                         <span class="stat-label">Cameras</span>
                     </div>
                 `;
             }
-            if (project.categories.includes('fiber')) {
+            
+            // Fiber Stats
+            if (project.categories.includes('fiber') && project.stats.fiberLength) {
                 statsHTML += `
                     <div class="stat-item">
-                        <span class="stat-number">${project.stats.fiberLength || 'N/A'}</span>
+                        <span class="stat-number">${project.stats.fiberLength}</span>
                         <span class="stat-label">Fiber</span>
                     </div>
                 `;
             }
+            
+            // Network Stats
             if (project.categories.includes('network')) {
-                statsHTML += `
-                    <div class="stat-item">
-                        <span class="stat-number">${project.stats.switches || 0}</span>
-                        <span class="stat-label">Switches</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">${project.stats.accessPoints || 0}</span>
-                        <span class="stat-label">APs</span>
-                    </div>
-                `;
+                if (project.stats.switches) {
+                    statsHTML += `
+                        <div class="stat-item">
+                            <span class="stat-number">${project.stats.switches}</span>
+                            <span class="stat-label">Switches</span>
+                        </div>
+                    `;
+                }
+                if (project.stats.accessPoints) {
+                    statsHTML += `
+                        <div class="stat-item">
+                            <span class="stat-number">${project.stats.accessPoints}</span>
+                            <span class="stat-label">APs</span>
+                        </div>
+                    `;
+                }
             }
+            
+            // Starlink Stats
             if (project.categories.includes('starlink')) {
                 statsHTML += `
                     <div class="stat-item">
@@ -1118,6 +1121,8 @@
                     </div>
                 `;
             }
+            
+            // Computer Stats
             if (project.categories.includes('computer')) {
                 statsHTML += `
                     <div class="stat-item">
@@ -1130,15 +1135,21 @@
                     </div>
                 `;
             }
-            if (project.categories.includes('ups')) {
+            
+            // Racks & ODFs (for maintenance projects)
+            if (project.stats.racks) {
                 statsHTML += `
                     <div class="stat-item">
-                        <span class="stat-number">${project.stats.upsUnits || 0}</span>
-                        <span class="stat-label">Units</span>
+                        <span class="stat-number">${project.stats.racks}</span>
+                        <span class="stat-label">Racks</span>
                     </div>
+                `;
+            }
+            if (project.stats.odfs) {
+                statsHTML += `
                     <div class="stat-item">
-                        <span class="stat-number">${project.stats.kVA || 0}</span>
-                        <span class="stat-label">kVA</span>
+                        <span class="stat-number">${project.stats.odfs}</span>
+                        <span class="stat-label">ODFs</span>
                     </div>
                 `;
             }
@@ -1168,7 +1179,6 @@
         }).join('');
     }
 
-    // Function to open modal with project details
     function openModal(projectId) {
         const project = projects.find(p => p.id === projectId);
         if (!project) return;
@@ -1241,13 +1251,11 @@
         document.body.style.overflow = 'hidden';
     }
 
-    // Function to close modal
     function closeModal() {
         document.getElementById('projectModal').style.display = 'none';
         document.body.style.overflow = 'auto';
     }
 
-    // Filter functionality
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', function() {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -1256,7 +1264,6 @@
         });
     });
 
-    // Close modal on click outside
     window.addEventListener('click', function(e) {
         const modal = document.getElementById('projectModal');
         if (e.target === modal) {
@@ -1264,7 +1271,6 @@
         }
     });
 
-    // Initialize projects
     renderProjects('all');
 </script>
 </body>
