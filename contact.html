@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact Kliff Infrastructure for professional ICT services in Ghana. Get a free quote for CCTV, fiber optic, network, Starlink, UPS, and computer services.">
+    <meta name="description" content="Contact Kliff Infrastructure for professional ICT services in Ghana. Get a free quote for CCTV, fiber optic, network, Starlink, UPS, and cloud services.">
     <meta name="keywords" content="Contact Kliff Infrastructure, ICT services Ghana, free quote, CCTV installation">
     <meta name="author" content="Kliff Infrastructure & Technology Company">
     <title>Contact Us | Kliff Infrastructure</title>
@@ -14,9 +14,22 @@
     <link rel="stylesheet" href="css/style.css">
     
     <style>
+        /* ============================================
+           GLOBAL COLOR OVERRIDES - DARK PREMIUM THEME
+           ============================================ */
+        :root {
+            --bg-main: #0f172a;      
+            --bg-alt: #1e293b;       
+            --card-bg: #1e293b;      
+            --text-main: #e2e8f0;    
+            --text-muted: #94a3b8;   
+            --border-color: rgba(255, 255, 255, 0.08); 
+        }
+
+        /* ---------- HEADER ---------- */
         .contact-hero {
-            background: linear-gradient(135deg, #082444 0%, #1a3a5f 100%);
-            padding: 80px 0 30px;
+            background: linear-gradient(135deg, #0a2647 0%, #1a3a5f 100%);
+            padding: 140px 0 60px;
             color: white;
             text-align: center;
         }
@@ -24,12 +37,14 @@
         .contact-hero h1 span { color: var(--accent-gold); }
         .contact-hero p { max-width: 600px; margin: 0 auto; opacity: 0.9; font-size: 1.1rem; }
         
+        /* ---------- HANDSHAKE SECTION ---------- */
         .handshake-section {
             width: 100%;
-            height: 60vh;
+            height: 50vh;
             position: relative;
             overflow: hidden;
-            background: var(--primary-blue);
+            background: var(--bg-alt);
+            border-bottom: 1px solid var(--border-color);
         }
         .handshake-image {
             width: 100%;
@@ -37,38 +52,54 @@
             object-fit: cover;
             opacity: 0.6;
         }
-        .handshake-image img {
-            width: 100%;
-            height: auto;
-            display: block;
+        .handshake-section .overlay-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(10, 38, 71, 0.6) 100%);
+            text-align: center;
+            padding: 20px;
         }
         .handshake-section h3 {
-            margin-top: 30px;
-            color: var(--primary-blue);
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 10px;
         }
         .handshake-section p {
-            color: var(--text-gray);
-            margin-top: 8px;
+            color: var(--text-main);
+            font-size: 1.1rem;
         }
         
+        /* ---------- CONTACT GRID ---------- */
+        .contact-wrapper {
+            padding: 80px 0;
+            background: var(--bg-main);
+        }
         .contact-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr 1.2fr;
             gap: 50px;
-            margin: 60px 0;
         }
+        
+        /* Info Card */
         .contact-info {
-            background: var(--primary-blue);
+            background: var(--bg-alt);
             padding: 40px;
             border-radius: 24px;
             color: white;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
         .contact-info h3 {
             font-size: 1.6rem;
             margin-bottom: 16px;
+            color: white;
         }
         .contact-info > p {
-            opacity: 0.8;
+            color: var(--text-muted);
             margin-bottom: 30px;
         }
         .contact-detail {
@@ -80,7 +111,7 @@
         .contact-detail i {
             width: 50px;
             height: 50px;
-            background: rgba(232,185,49,0.2);
+            background: rgba(232,185,49,0.1);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -91,25 +122,28 @@
         .contact-detail strong {
             display: block;
             font-size: 0.8rem;
-            opacity: 0.7;
-            font-weight: 400;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.5px;
         }
         .contact-detail p {
             margin: 0;
             font-size: 1rem;
-            font-weight: 500;
+            font-weight: 600;
+            color: white;
         }
         
+        /* Form */
         .contact-form {
-            background: var(--white);
+            background: var(--bg-alt);
             padding: 40px;
             border-radius: 24px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-light);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
         .contact-form h3 {
-            font-size: 1.4rem;
-            color: var(--primary-blue);
+            font-size: 1.6rem;
+            color: white;
             margin-bottom: 24px;
         }
         .form-group {
@@ -120,10 +154,12 @@
         .form-group textarea {
             width: 100%;
             padding: 14px 16px;
-            border: 1px solid var(--border-light);
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
             border-radius: 12px;
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            color: white;
             transition: all 0.2s;
         }
         .form-group input:focus,
@@ -133,20 +169,23 @@
             border-color: var(--accent-gold);
             box-shadow: 0 0 0 3px rgba(232,185,49,0.1);
         }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 10px;
+        }
+        .form-group select option {
+            background: var(--bg-main);
+            color: white;
+        }
         .form-group textarea {
             resize: vertical;
-        }
-        
-        .map-container {
-            border-radius: 24px;
-            overflow: hidden;
-            margin: 40px 0;
-            box-shadow: var(--shadow-md);
-        }
-        .map-container iframe {
-            width: 100%;
-            height: 400px;
-            border: 0;
         }
         
         .status-message {
@@ -154,20 +193,37 @@
             padding: 12px 16px;
             border-radius: 8px;
             margin-bottom: 20px;
+            font-size: 0.9rem;
         }
         .status-success {
             display: block;
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+            background: rgba(46, 125, 50, 0.2);
+            color: #a5d6a7;
+            border: 1px solid rgba(46, 125, 50, 0.3);
         }
         .status-error {
             display: block;
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
+            background: rgba(220, 53, 69, 0.2);
+            color: #f8b4b4;
+            border: 1px solid rgba(220, 53, 69, 0.3);
         }
         
+        /* Map */
+        .map-container {
+            border-radius: 24px;
+            overflow: hidden;
+            margin: 40px 0 80px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            filter: grayscale(100%) invert(90%) contrast(80%); /* Dark mode map */
+        }
+        
+        /* Modal */
         .modal {
             display: none;
             position: fixed;
@@ -175,18 +231,20 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.8);
             z-index: 2000;
             justify-content: center;
             align-items: center;
         }
         .modal-content {
-            background: white;
+            background: var(--bg-alt);
+            border: 1px solid var(--border-color);
             padding: 32px;
             border-radius: 24px;
             max-width: 450px;
             width: 90%;
             text-align: center;
+            color: white;
         }
         .modal-content i {
             font-size: 3.5rem;
@@ -194,14 +252,101 @@
             margin-bottom: 16px;
         }
         .modal-content h3 {
-            color: var(--primary-blue);
+            color: white;
             margin-bottom: 8px;
         }
+        .modal-content p {
+            color: var(--text-muted);
+        }
+        
+        /* Base Navbar/Footer override */
+        .navbar {
+            background: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; text-decoration: none; letter-spacing: -0.5px; }
+        .logo .klif { color: var(--primary-blue); }
+        .logo .ftc { color: var(--accent-gold); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.2s ease; }
+        .nav-links a:hover { color: var(--accent-gold); }
+        .nav-cta { background: var(--accent-gold); padding: 8px 20px; border-radius: 40px; color: var(--primary-blue) !important; }
+        .nav-cta:hover { background: var(--accent-gold-dark); }
+        .menu-toggle { display: none; font-size: 1.6rem; cursor: pointer; }
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 260px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.25s ease;
+            z-index: 100;
+            padding: 10px 0;
+        }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li { display: block; }
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .dropdown-menu a:hover { background: #f1f5f9; color: var(--accent-gold); }
+        .dropdown-menu .menu-label {
+            padding: 8px 20px 4px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+        
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .footer { background: var(--primary-blue); color: #a0b4c8; padding: 60px 0 24px; margin-top: 0; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 20px; }
+        .footer-col a { color: #a0b4c8; text-decoration: none; display: block; margin: 10px 0; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--accent-gold); }
+        .footer-bottom { text-align: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; }
+        .floating-contact { position: fixed; bottom: 30px; right: 30px; z-index: 999; }
+        .floating-contact a {
+            display: flex; align-items: center; justify-content: center;
+            width: 56px; height: 56px; background: var(--accent-gold);
+            color: var(--primary-blue); border-radius: 50%; text-decoration: none;
+            box-shadow: var(--shadow-lg); transition: all 0.25s ease;
+        }
+        .floating-contact a:hover { transform: scale(1.1); }
         
         @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                display: none; position: absolute; top: 68px; left: 0; right: 0;
+                background: var(--white); flex-direction: column; padding: 20px;
+                text-align: center; gap: 16px; box-shadow: var(--shadow-md);
+            }
+            .nav-links.active { display: flex; }
+            .dropdown-menu { position: static; box-shadow: none; opacity: 1; visibility: visible; transform: none; display: none; }
+            .dropdown:hover .dropdown-menu { display: block; }
             .contact-hero h1 { font-size: 2rem; }
             .contact-grid { grid-template-columns: 1fr; }
-            .handshake-image { max-width: 100%; }
+            .handshake-section { height: 35vh; }
+            .handshake-section h3 { font-size: 1.5rem; }
             .map-container iframe { height: 250px; }
         }
     </style>
@@ -222,12 +367,18 @@
             <li class="dropdown">
                 <a href="services.html">Services <i class="fas fa-chevron-down"></i></a>
                 <ul class="dropdown-menu">
+                    <li><div class="menu-label">Physical Infrastructure</div></li>
                     <li><a href="services/cctv.html">CCTV Installation</a></li>
                     <li><a href="services/fiber.html">Fiber Optic Work</a></li>
                     <li><a href="services/network.html">Network Installation</a></li>
                     <li><a href="services/starlink.html">Starlink Installation</a></li>
                     <li><a href="services/computer-printer.html">Computer & Printer</a></li>
                     <li><a href="services/ups.html">UPS Installation</a></li>
+                    <li><div class="menu-label">Cloud & Automation</div></li>
+                    <li><a href="services/cloud.html">Cloud Services (Azure / AWS)</a></li>
+                    <li><a href="services/automation.html">Automation & DevOps</a></li>
+                    <li><a href="services/security.html">Security & Compliance</a></li>
+                    <li><a href="services/ai-operations.html">AI-Assisted IT</a></li>
                 </ul>
             </li>
             <li><a href="projects.html">Projects</a></li>
@@ -238,124 +389,131 @@
     </div>
 </nav>
 
+<!-- Hero -->
 <section class="contact-hero">
     <div class="container">
         <h1>Get In <span>Touch</span></h1>
-        <p>We're ready to help with your ICT infrastructure needs</p>
+        <p>We're ready to help with your ICT infrastructure and cloud needs</p>
     </div>
 </section>
 
 <!-- Handshake Section -->
 <section class="handshake-section">
-    <div class="container">
-        <div class="handshake-image">
-            <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?w=600" alt="Partnership Handshake" onerror="this.parentElement.innerHTML='<div style=\'background:var(--primary-blue);padding:60px;border-radius:20px;color:white;\'><i class=\'fas fa-handshake\' style=\'font-size:4rem;color:var(--accent-gold);\'></i><h3 style=\'margin-top:20px;\'>Let\'s Build Something Great Together</h3></div>'">
-        </div>
+    <!-- Replace with your handshake image -->
+    <img class="handshake-image" src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?w=1200" alt="Partnership Handshake" onerror="this.style.display='none'">
+    <div class="overlay-text">
         <h3>Let's Build Something Great Together</h3>
         <p>Contact us today for a free consultation and quote</p>
     </div>
 </section>
 
-<!-- Contact Grid -->
-<div class="container">
-    <div class="contact-grid">
-        <div class="contact-info">
-            <h3>Contact Information</h3>
-            <p>Reach out through any of these channels</p>
+<!-- Contact Content -->
+<div class="contact-wrapper">
+    <div class="container">
+        <div class="contact-grid">
             
-            <div class="contact-detail">
-                <i class="fas fa-phone-alt"></i>
-                <div>
-                    <strong>PHONE</strong>
-                    <p>055-485-0876</p>
-                </div>
-            </div>
-            
-            <div class="contact-detail">
-                <i class="fas fa-envelope"></i>
-                <div>
-                    <strong>EMAIL</strong>
-                    <p>klifftc@gmail.com</p>
-                </div>
-            </div>
-            
-            <div class="contact-detail">
-                <i class="fas fa-globe"></i>
-                <div>
-                    <strong>WEBSITE</strong>
-                    <p>klifftc.netlify.app</p>
-                </div>
-            </div>
-            
-            <div class="contact-detail">
-                <i class="fas fa-clock"></i>
-                <div>
-                    <strong>BUSINESS HOURS</strong>
-                    <p>Mon-Fri: 9am - 5pm<br>Emergency: 24/7 (Gold clients)</p>
-                </div>
-            </div>
-            
-            <div class="contact-detail">
-                <i class="fas fa-map-marker-alt"></i>
-                <div>
-                    <strong>SERVICE AREA</strong>
-                    <p>Takoradi & Accra, Ghana<br>(Available nationwide)</p>
-                </div>
-            </div>
-        </div>
-        
-        <div class="contact-form">
-            <h3>Send Us a Message</h3>
-            <div id="formStatus" class="status-message"></div>
-            
-            <!-- ========================================== -->
-            <!-- NETLIFY FORM - FIXED VERSION                -->
-            <!-- ========================================== -->
-            <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-                <!-- Required hidden field for Netlify -->
-                <input type="hidden" name="form-name" value="contact">
+            <!-- Info Card -->
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p>Reach out through any of these channels</p>
                 
-                <!-- Honeypot field to prevent spam (hidden from users) -->
-                <div style="position: absolute; left: -9999px; top: -9999px;">
-                    <label for="bot-field">Don't fill this if you're human:</label>
-                    <input type="text" name="bot-field" id="bot-field">
+                <div class="contact-detail">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>PHONE</strong>
+                        <p>055-485-0876</p>
+                    </div>
                 </div>
                 
-                <div class="form-group">
-                    <input type="text" id="name" name="name" placeholder="Full Name" required>
+                <div class="contact-detail">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>EMAIL</strong>
+                        <p>klifftc@gmail.com</p>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <input type="email" id="email" name="email" placeholder="Email Address" required>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                        <strong>WEBSITE</strong>
+                        <p>klifftc.netlify.app</p>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>BUSINESS HOURS</strong>
+                        <p>Mon-Fri: 9am - 5pm<br>Emergency: 24/7 (Gold clients)</p>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <select id="service" name="service" required>
-                        <option value="">Select Service</option>
-                        <option value="CCTV Installation">CCTV Installation</option>
-                        <option value="Fiber Optic Work">Fiber Optic Work</option>
-                        <option value="Network Installation">Network Installation</option>
-                        <option value="Starlink Installation">Starlink Installation</option>
-                        <option value="UPS Installation">UPS Installation</option>
-                        <option value="Computer & Printer">Computer & Printer</option>
-                        <option value="General Inquiry">General Inquiry</option>
-                    </select>
+                
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>SERVICE AREA</strong>
+                        <p>Takoradi & Accra, Ghana<br>(Available nationwide)</p>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <textarea id="message" name="message" rows="4" placeholder="Tell us about your project..." required></textarea>
-                </div>
-                <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;">
-                    <span id="btnText">Send Message</span>
-                    <span id="btnSpinner" style="display:none;"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
-                    <i class="fas fa-paper-plane" id="btnIcon"></i>
-                </button>
-            </form>
+            </div>
+            
+            <!-- Form -->
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <div id="formStatus" class="status-message"></div>
+                
+                <!-- NETLIFY FORM -->
+                <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                    <!-- Required hidden field -->
+                    <input type="hidden" name="form-name" value="contact">
+                    
+                    <!-- Honeypot -->
+                    <div style="position: absolute; left: -9999px; top: -9999px;">
+                        <label for="bot-field">Don't fill this if you're human:</label>
+                        <input type="text" name="bot-field" id="bot-field">
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="service" name="service" required>
+                            <option value="">Select Service</option>
+                            <option value="CCTV Installation">CCTV Installation</option>
+                            <option value="Fiber Optic Work">Fiber Optic Work</option>
+                            <option value="Network Installation">Network Installation</option>
+                            <option value="Starlink Installation">Starlink Installation</option>
+                            <option value="UPS Installation">UPS Installation</option>
+                            <option value="Computer & Printer">Computer & Printer</option>
+                            <option value="Cloud Services (Azure/AWS)">Cloud Services (Azure/AWS)</option>
+                            <option value="Automation & DevOps">Automation & DevOps</option>
+                            <option value="Security & Compliance">Security & Compliance</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="4" placeholder="Tell us about your project..." required></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; background: var(--accent-gold); color: var(--primary-blue);">
+                        <span id="btnText">Send Message</span>
+                        <span id="btnSpinner" style="display:none;"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+                        <i class="fas fa-paper-plane" id="btnIcon"></i>
+                    </button>
+                </form>
+            </div>
+            
         </div>
     </div>
 </div>
 
-<!-- Map -->
+<!-- Map (Dark Mode Filter Applied in CSS) -->
 <div class="container">
     <div class="map-container">
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d509123.234523!2d-1.8!3d5.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMjgnMzIuNiJOIDHCsDQ0JzUwLjAiVw!5e0!3m2!1sen!2sgh!4v1700000000000!5m2!1sen!2sgh" allowfullscreen="" loading="lazy"></iframe>
@@ -368,7 +526,7 @@
         <i class="fas fa-check-circle"></i>
         <h3>Message Sent!</h3>
         <p>Thank you for contacting Kliff Infrastructure. We will respond within 24 hours.</p>
-        <button class="btn btn-primary" onclick="closeModal()" style="margin-top:20px;">Close</button>
+        <button class="btn btn-primary" onclick="closeModal()" style="margin-top:20px; background: var(--accent-gold); color: var(--primary-blue);">Close</button>
     </div>
 </div>
 
@@ -376,31 +534,11 @@
 <footer class="footer">
     <div class="container">
         <div class="footer-grid">
-            <div class="footer-col">
-                <h4>Kliff Inf.</h4>
-                <p>Professional ICT infrastructure services with guaranteed quality, fair pricing, and regulatory compliance.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <a href="index.html">Home</a>
-                <a href="services.html">Services</a>
-                <a href="about.html">About</a>
-                <a href="contact.html">Contact</a>
-            </div>
-            <div class="footer-col">
-                <h4>Our Services</h4>
-                <a href="services/cctv.html">CCTV Installation</a>
-                <a href="services/fiber.html">Fiber Optic</a>
-                <a href="services/network.html">Network Setup</a>
-                <a href="services/starlink.html">Starlink</a>
-                <a href="services/ups.html">UPS Installation</a>
-            </div>
-            <div class="footer-col">
-                <h4>Contact</h4>
-                <a href="tel:0554850876">📞 055-485-0876</a>
-                <a href="mailto:klifftc@gmail.com">✉️ klifftc@gmail.com</a>
-                <a href="#">📍 7, J.K. Aidoo Streets, Shama, Ghana</a>
-            </div>
+            <div class="footer-col"><h4>Kliff Infrastructure</h4><p>Physical and cloud IT services with guaranteed quality, fair pricing, and regulatory compliance.</p></div>
+            <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+            <div class="footer-col"><h4>Physical Services</h4><a href="services/cctv.html">CCTV Installation</a><a href="services/fiber.html">Fiber Optic</a><a href="services/network.html">Network Setup</a><a href="services/starlink.html">Starlink</a><a href="services/ups.html">UPS Installation</a></div>
+            <div class="footer-col"><h4>Cloud & Automation</h4><a href="services/cloud.html">Azure & AWS</a><a href="services/automation.html">Automation & DevOps</a><a href="services/security.html">Security & Compliance</a><a href="services/ai-operations.html">AI-Assisted IT</a></div>
+            <div class="footer-col"><h4>Contact</h4><a href="tel:0554850876">📞 055-485-0876</a><a href="mailto:klifftc@gmail.com">✉️ klifftc@gmail.com</a><a href="#">📍 Takoradi & Accra, Ghana</a></div>
         </div>
         <div class="footer-bottom">
             <p>&copy; 2024 Kliff Infrastructure & Technology Company. All rights reserved. | Registered in Ghana</p>
@@ -412,11 +550,14 @@
     <a href="tel:0554850876"><i class="fas fa-phone-alt"></i></a>
 </div>
 
-<script src="js/main.js"></script>
 <script>
-    // ==========================================
-    // NETLIFY FORM HANDLER - FIXED VERSION
-    // ==========================================
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle) { menuToggle.addEventListener('click', () => navLinks.classList.toggle('active')); }
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+
+    // NETLIFY FORM SUBMISSION LOGIC
     const contactForm = document.getElementById('contactForm');
     const submitBtn = document.getElementById('submitBtn');
     const btnText = document.getElementById('btnText');
@@ -445,7 +586,7 @@
         const service = document.getElementById('service').value;
         const message = document.getElementById('message').value.trim();
 
-        // Client-side validation
+        // Validation
         if (!name || !email || !phone || !service || !message) {
             showStatus('Please fill in all fields', 'error');
             return;
@@ -459,13 +600,13 @@
             return;
         }
 
-        // Show loading state
+        // Loading State
         submitBtn.disabled = true;
         btnText.style.display = 'none';
         btnIcon.style.display = 'none';
         btnSpinner.style.display = 'inline';
 
-        // Build FormData for Netlify
+        // Build FormData
         const formData = new FormData();
         formData.append('form-name', 'contact');
         formData.append('name', name);

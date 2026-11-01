@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kliff Infrastructure - Professional ICT infrastructure services including CCTV, fiber optics, network setup, Starlink, UPS, and computer maintenance in Ghana.">
-    <meta name="keywords" content="ICT infrastructure Ghana, CCTV installation, fiber optic, network setup, Starlink, UPS installation">
+    <meta name="description" content="Kliff Infrastructure - Physical and Cloud IT services in Ghana. CCTV, fiber optics, networking, Azure, AWS, automation, and AI-assisted IT operations.">
+    <meta name="keywords" content="ICT infrastructure Ghana, CCTV installation, fiber optic, network setup, Starlink, UPS installation, Azure, AWS, cloud services, automation">
     <meta name="author" content="Kliff Infrastructure & Technology Company">
     <title>Kliff Infrastructure | Professional ICT Services</title>
     
@@ -14,6 +14,18 @@
     <link rel="stylesheet" href="css/style.css">
     
     <style>
+        /* ============================================
+           GLOBAL COLOR OVERRIDES - DARK PREMIUM THEME
+           ============================================ */
+        :root {
+            --bg-main: #0f172a;      /* Deep Midnight Slate */
+            --bg-alt: #1e293b;       /* Slightly lighter slate for alternating sections */
+            --card-bg: #1e293b;      /* Card background matches alt bg */
+            --text-main: #e2e8f0;    /* Soft white, no glare */
+            --text-muted: #94a3b8;   /* Muted grey-blue for descriptions */
+            --border-color: rgba(255, 255, 255, 0.08); /* Subtle borders */
+        }
+
         /* Hero Section with Parallax Background */
         .hero {
             background: var(--primary-blue);
@@ -42,7 +54,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: brightness(0.35);
+            filter: blur(6px) brightness(0.35);
             transform: scale(1.05);
             will-change: transform;
         }
@@ -86,6 +98,7 @@
         }
         .hero-content h1 .highlight {
             color: var(--accent-gold);
+            display: block;
         }
         .hero-content p {
             color: rgba(255,255,255,0.85);
@@ -127,32 +140,55 @@
             margin-right: 6px;
         }
         
-        .hero-stats {
+        .hero-buttons {
             display: flex;
-            gap: 32px;
-            margin: 32px 0;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
         }
-        .stat h3 {
-            font-size: 1.8rem;
+        .btn-hero-primary {
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 14px 30px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.25s;
+            box-shadow: 0 4px 20px rgba(232,185,49,0.3);
+        }
+        .btn-hero-primary:hover {
+            background: var(--accent-gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(232,185,49,0.4);
+        }
+        .btn-hero-outline {
+            background: transparent;
             color: white;
+            padding: 14px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.25s;
         }
-        .stat p {
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.7);
-            margin: 0;
+        .btn-hero-outline:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
         }
         
-        .hero-image {
+        .hero-card {
             background: rgba(255,255,255,0.08);
             backdrop-filter: blur(10px);
             border-radius: 24px;
-            padding: 48px 32px;
+            padding: 40px 32px;
             text-align: center;
             border: 1px solid rgba(255,255,255,0.1);
             position: relative;
             overflow: hidden;
         }
-        .hero-image::before {
+        .hero-card::before {
             content: '';
             position: absolute;
             top: 0;
@@ -162,84 +198,432 @@
             background: linear-gradient(135deg, rgba(232,185,49,0.1) 0%, transparent 100%);
             pointer-events: none;
         }
-        .hero-icons {
+        .hero-card-icons {
             display: flex;
             justify-content: center;
-            gap: 30px;
+            gap: 22px;
             flex-wrap: wrap;
             position: relative;
             z-index: 1;
+            margin-bottom: 20px;
         }
-        .hero-icons i {
-            font-size: 3.5rem;
+        .hero-card-icons i {
+            font-size: 2.5rem;
             color: var(--accent-gold);
             transition: transform 0.3s ease;
         }
-        .hero-icons i:hover {
+        .hero-card-icons i:hover {
             transform: translateY(-5px) scale(1.05);
         }
-        .hero-image p {
-            color: rgba(255,255,255,0.8);
-            margin-top: 24px;
-            font-size: 0.95rem;
+        .hero-card h3 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
             position: relative;
             z-index: 1;
         }
-        
-        .btn-primary {
-            background: var(--accent-gold);
-            color: var(--primary-blue);
-            box-shadow: 0 4px 20px rgba(232,185,49,0.3);
+        .hero-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 1;
         }
-        .btn-primary:hover {
-            background: var(--accent-gold-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 30px rgba(232,185,49,0.4);
+        .hero-card-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.15);
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-card-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-card-stat h4 {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+        }
+        .hero-card-stat p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.75rem;
         }
         
-        /* Features Banner */
-        .features-banner {
+        /* Trust Bar */
+        .trust-bar {
             background: var(--primary-blue);
-            color: white;
-            text-align: center;
-            padding: 40px 0;
+            padding: 30px 0;
             border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
-        .features-banner .container {
+        .trust-bar .container {
             display: flex;
-            justify-content: center;
-            gap: 48px;
+            justify-content: space-around;
+            align-items: center;
             flex-wrap: wrap;
+            gap: 30px;
         }
-        .feature-item {
+        .trust-item {
             display: flex;
             align-items: center;
             gap: 12px;
+            color: white;
         }
-        .feature-item i {
-            font-size: 1.8rem;
+        .trust-item i {
+            font-size: 1.6rem;
             color: var(--accent-gold);
         }
-        .feature-item span {
+        .trust-item span {
             font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            color: white;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .section-title span { color: var(--accent-gold); }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
             font-size: 1rem;
         }
+
+        /* Service Pillars */
+        .pillars-section { padding: 80px 0; background: var(--bg-main); }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .pillar-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .pillar-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+        }
+        .pillar-card .pillar-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+        .pillar-card h3 {
+            font-size: 1.25rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        .pillar-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .pillar-card .pillar-list {
+            list-style: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+        .pillar-card .pillar-list li {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pillar-card .pillar-list li i {
+            color: var(--accent-gold-dark);
+            font-size: 0.7rem;
+        }
+
+        /* Featured Services */
+        .featured-services { padding: 80px 0; background: var(--bg-alt); }
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        } 
+        .featured-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+        .featured-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+            border-color: var(--accent-gold);
+        }
+        .featured-card .featured-img {
+            height: 180px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a2647, #1a3a5f);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .featured-card .featured-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            z-index: 1; /* Image sits on top of fallback icon */
+            transition: transform 0.4s;
+        }
+        .featured-card:hover .featured-img img {
+            transform: scale(1.08);
+        }
+         .featured-card .featured-img .img-fallback-icon {
+            position: absolute;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.2);
+            z-index: 0; /* Fallback icon sits behind image */
+        }
+         .featured-card .featured-img .featured-icon {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 45px;
+            height: 45px;
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            z-index: 2; /* Gold icon sits on top of everything */
+        }
+        .featured-card .featured-body {
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .featured-card .featured-body h4 {
+            font-size: 1.1rem;
+            color: white;
+            margin-bottom: 8px;
+        }
+        .featured-card .featured-body p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+        .featured-card .featured-body .featured-link {
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.3s;
+        }
+        .featured-card:hover .featured-link {
+            gap: 12px;
+        }
+
+        /* Why Choose Us */
+        .why-section { padding: 80px 0; background: var(--bg-main); }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .why-item {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        .why-item:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+        .why-item i {
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+        .why-item h4 {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        .why-item p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Stats Banner */
+        .stats-banner {
+            background: var(--bg-alt);
+            padding: 60px 0;
+            color: white;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .stats-banner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .stats-banner-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 5px;
+        }
+        .stats-banner-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* CTA Section */
+        .cta-home { padding: 80px 0; background: var(--bg-main); }
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+            border-radius: 28px;
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(232,185,49,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .cta-box h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-box p {
+            color: rgba(255,255,255,0.85);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-box .btn {
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            position: relative;
+            z-index: 1;
+        }
+        .cta-box .btn:hover {
+            background: var(--accent-gold-dark);
+            transform: translateY(-2px);
+        }
         
-        /* Responsive */
+        /* ============================================
+           DROPDOWN MENU FIXES
+           ============================================ */
+        .dropdown-menu .menu-label {
+            padding: 12px 20px 4px 20px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-gold-dark);
+            font-weight: 700;
+            pointer-events: none;
+            list-style: none;
+            display: block;
+        }
+        .dropdown-menu li {
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-dark); /* Note: Navbar is white, so this text is dark */
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .dropdown-menu a:hover {
+            background: #f1f5f9; /* Light hover for the white navbar */
+            color: var(--accent-gold);
+            padding-left: 24px;
+        }
+        
+        @media (max-width: 992px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-content h1 { font-size: 2.4rem; }
+            .hero-card { max-width: 500px; margin: 0 auto; width: 100%; }
+        }
         @media (max-width: 768px) {
             .hero { padding: 120px 0 60px; min-height: auto; }
-            .hero .container { grid-template-columns: 1fr; gap: 40px; }
             .hero-content h1 { font-size: 2rem; }
-            .hero-stats { gap: 20px; flex-wrap: wrap; }
-            .hero-icons i { font-size: 2.5rem; }
-            .hero-image { padding: 30px 20px; }
-            .features-banner .container { gap: 20px; }
-            .badge { font-size: 0.75rem; padding: 4px 12px; }
+            .hero-content p { font-size: 0.95rem; }
+            .hero-buttons { flex-direction: column; }
+            .btn-hero-primary, .btn-hero-outline { text-align: center; }
+            .trust-bar .container { gap: 20px; }
+            .trust-item span { font-size: 0.8rem; }
+            .cta-box { padding: 40px 25px; }
+            .cta-box h2 { font-size: 1.5rem; }
         }
         @media (max-width: 480px) {
-            .hero-content h1 { font-size: 1.6rem; }
-            .stat h3 { font-size: 1.4rem; }
-            .hero-stats { gap: 15px; }
+            .hero-content h1 { font-size: 1.7rem; }
+            .hero-card { padding: 30px 20px; }
+            .hero-card-icons i { font-size: 2rem; }
         }
     </style>
 </head>
@@ -259,12 +643,17 @@
             <li class="dropdown">
                 <a href="services.html">Services <i class="fas fa-chevron-down"></i></a>
                 <ul class="dropdown-menu">
+                    <li><div class="menu-label">Physical Infrastructure</div></li>
                     <li><a href="services/cctv.html">CCTV Installation</a></li>
                     <li><a href="services/fiber.html">Fiber Optic Work</a></li>
                     <li><a href="services/network.html">Network Installation</a></li>
                     <li><a href="services/starlink.html">Starlink Installation</a></li>
                     <li><a href="services/computer-printer.html">Computer & Printer</a></li>
                     <li><a href="services/ups.html">UPS Installation</a></li>
+                    <li><div class="menu-label">Cloud & Automation</div></li>
+                    <li><a href="services/cloud.html">Cloud Services (Azure / AWS)</a></li>
+                    <li><a href="services/automation.html">Automation & DevOps</a></li>
+                    <li><a href="services/security.html">Security & Compliance</a></li>
                 </ul>
             </li>
             <li><a href="projects.html">Projects</a></li>
@@ -275,53 +664,220 @@
     </div>
 </nav>
 
-<!-- Hero Section with Parallax Background -->
+<!-- Hero Section -->
 <section class="hero" id="home">
-    <!-- Parallax Background Layer -->
     <div class="hero-bg" id="parallaxBg">
         <img src="home-bg.jpeg" alt="Background" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:linear-gradient(135deg,#0a2647,#1a3a5f);\'></div>'">
     </div>
     
-    <!-- Gradient Overlay -->
     <div class="hero-overlay"></div>
     
     <div class="container">
         <div class="hero-content">
-            <div class="hero-tag">⭐ TOP CANDIDATE FOR HARDWARE/NETWORK INSTALLATION</div>
-            <h1>Professional ICT <span class="highlight">Infrastructure</span> Services</h1>
-            <p>Delivering top efficiency, fair pricing, and satisfactory work for homes, offices, shops, and companies across Ghana.</p>
+            <div class="hero-tag">⭐ PHYSICAL + CLOUD IT SERVICES</div>
+            <h1>Technology Infrastructure <span class="highlight">Built to Last.</span></h1>
+            <p>From CCTV, fiber optics, and networking on-site — to Microsoft Azure, AWS, automation, and AI-assisted IT operations. One trusted partner for every layer of your technology.</p>
             <div class="hero-badges">
                 <span class="badge"><i class="fas fa-bolt"></i> TOP EFFICIENCY</span>
                 <span class="badge"><i class="fas fa-tag"></i> FAIR PRICING</span>
                 <span class="badge"><i class="fas fa-thumbs-up"></i> SATISFACTORY WORK</span>
             </div>
-            <div class="hero-stats">
-                <div class="stat"><h3>12+</h3><p>Projects Completed</p></div>
-                <div class="stat"><h3>98%</h3><p>Client Satisfaction</p></div>
-                <div class="stat"><h3>24/7</h3><p>Gold Support</p></div>
+            <div class="hero-buttons">
+                <a href="contact.html" class="btn-hero-primary">Free Consultation →</a>
+                <a href="services.html" class="btn-hero-outline">Explore Services</a>
             </div>
-            <a href="contact.html" class="btn btn-primary">Free Consultation →</a>
         </div>
-        <div class="hero-image">
-            <div class="hero-icons">
+        
+        <div class="hero-card">
+            <div class="hero-card-icons">
                 <i class="fas fa-video"></i>
                 <i class="fas fa-fiber"></i>
                 <i class="fas fa-network-wired"></i>
-                <i class="fas fa-satellite-dish"></i>
-                <i class="fas fa-bolt"></i>
+                <i class="fas fa-cloud"></i>
+                <i class="fas fa-code"></i>
             </div>
+            <h3>Physical + Cloud + Automation</h3>
             <p>Certified | Insured | Compliant</p>
+            <div class="hero-card-divider"></div>
+            <div class="hero-card-stats">
+                <div class="hero-card-stat"><h4>50+</h4><p>Projects Completed</p></div>
+                <div class="hero-card-stat"><h4>98%</h4><p>Client Satisfaction</p></div>
+                <div class="hero-card-stat"><h4>24/7</h4><p>Gold Support</p></div>
+                <div class="hero-card-stat"><h4>90</h4><p>Day Warranty</p></div>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- Features Banner -->
-<section class="features-banner">
+<!-- Trust Bar -->
+<section class="trust-bar">
     <div class="container">
-        <div class="feature-item"><i class="fas fa-clock"></i><span>24/7 Emergency Response</span></div>
-        <div class="feature-item"><i class="fas fa-shield-alt"></i><span>25 to 35-Day Labor Warranty</span></div>
-        <div class="feature-item"><i class="fas fa-file-signature"></i><span>Signed SLAs & Contracts</span></div>
-        <div class="feature-item"><i class="fas fa-lock"></i><span>Data Protection Compliant</span></div>
+        <div class="trust-item"><i class="fas fa-clock"></i><span>24/7 Emergency Response</span></div>
+        <div class="trust-item"><i class="fas fa-shield-alt"></i><span>25 to 35-Day Labor Warranty</span></div>
+        <div class="trust-item"><i class="fas fa-file-signature"></i><span>Signed SLAs & Contracts</span></div>
+        <div class="trust-item"><i class="fas fa-lock"></i><span>Data Protection Compliant</span></div>
+        <div class="trust-item"><i class="fas fa-cloud"></i><span>Azure & AWS Ready</span></div>
+    </div>
+</section>
+
+<!-- Service Pillars -->
+<section class="pillars-section">
+    <div class="container">
+        <h2 class="section-title">Our <span>Service Pillars</span></h2>
+        <p class="section-subtitle">Four pillars covering every layer of your technology — from the ground up to the cloud</p>
+        <div class="pillars-grid">
+            <a href="services.html" class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-hard-hat"></i></div>
+                <h3>Physical Infrastructure</h3>
+                <p>On-site installation, configuration, and maintenance — the backbone of your operations.</p>
+                <ul class="pillar-list">
+                    <li><i class="fas fa-check"></i> CCTV Installation & Maintenance</li>
+                    <li><i class="fas fa-check"></i> Fiber Optic Cable Work</li>
+                    <li><i class="fas fa-check"></i> Network Installation</li>
+                    <li><i class="fas fa-check"></i> Starlink Installation</li>
+                    <li><i class="fas fa-check"></i> UPS Installation</li>
+                </ul>
+            </a>
+            <a href="services.html" class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-server"></i></div>
+                <h3>Systems & Networking</h3>
+                <p>Deep technical engineering — servers, identity, routing, switching, and wireless security.</p>
+                <ul class="pillar-list">
+                    <li><i class="fas fa-check"></i> Windows Server & Active Directory</li>
+                    <li><i class="fas fa-check"></i> Network Engineering</li>
+                    <li><i class="fas fa-check"></i> Firewall & VPN</li>
+                    <li><i class="fas fa-check"></i> Wireless & RADIUS</li>
+                </ul>
+            </a>
+            <a href="services.html" class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-cloud"></i></div>
+                <h3>Cloud Services</h3>
+                <p>Microsoft Azure and AWS — migration, hybrid cloud, identity, and monitoring.</p>
+                <ul class="pillar-list">
+                    <li><i class="fas fa-check"></i> Microsoft Azure</li>
+                    <li><i class="fas fa-check"></i> AWS Cloud</li>
+                    <li><i class="fas fa-check"></i> Cloud Migration</li>
+                    <li><i class="fas fa-check"></i> Hybrid Cloud</li>
+                </ul>
+            </a>
+            <a href="services.html" class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-code"></i></div>
+                <h3>Automation & DevOps</h3>
+                <p>Python, PowerShell, Git, Docker, Terraform, Ansible, CI/CD — automate your infrastructure.</p>
+                <ul class="pillar-list">
+                    <li><i class="fas fa-check"></i> Python & PowerShell</li>
+                    <li><i class="fas fa-check"></i> Docker & Containers</li>
+                    <li><i class="fas fa-check"></i> Terraform (IaC)</li>
+                    <li><i class="fas fa-check"></i> Ansible</li>
+                </ul>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Services -->
+<section class="featured-services">
+    <div class="container">
+        <h2 class="section-title">Featured <span>Services</span></h2>
+        <p class="section-subtitle">A snapshot of what we deliver most often</p>
+
+        <div class="featured-grid">
+            <!-- CCTV -->
+            <a href="services/cctv.html" class="featured-card">
+                <div class="featured-img">
+                    <i class="fas fa-video img-fallback-icon"></i>
+                    <img src="images/projects/Mould Repair.jpg" alt="CCTV Installation" onerror="this.style.display='none'">
+                    <div class="featured-icon"><i class="fas fa-video"></i></div>
+                </div>
+                <div class="featured-body">
+                    <h4>CCTV Installation & Maintenance</h4>
+                    <p>HD/IP cameras, NVR/DVR, remote access, iSecure integration, and preventive maintenance.</p>
+                    <span class="featured-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <!-- Fiber -->
+            <a href="services/fiber.html" class="featured-card">
+                <div class="featured-img">
+                    <i class="fas fa-bolt img-fallback-icon"></i>
+                    <img src="images/Projects/Dorm Network Extension.jpg" alt="Fiber Optic Work" onerror="this.style.display='none'">
+                    <div class="featured-icon"><i class="fas fa-bolt"></i></div>
+                </div>
+                <div class="featured-body">
+                    <h4>Fiber Optic Cable Work</h4>
+                    <p>FTTH/FTTB, fusion splicing, OTDR testing, and ODF installation for high-speed connectivity.</p>
+                    <span class="featured-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <!-- Network -->
+            <a href="services/network.html" class="featured-card">
+                <div class="featured-img">
+                    <i class="fas fa-sitemap img-fallback-icon"></i>
+                    <img src="images/Projects/Berea.jpg" alt="Network Installation" onerror="this.style.display='none'">
+                    <div class="featured-icon"><i class="fas fa-sitemap"></i></div>
+                </div>
+                <div class="featured-body">
+                    <h4>Network Installation</h4>
+                    <p>Structured cabling, switches, access points, VLANs, and WiFi optimization.</p>
+                    <span class="featured-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+
+            <!-- Cloud -->
+            <a href="services/cloud.html" class="featured-card">
+                <div class="featured-img">
+                    <i class="fas fa-cloud img-fallback-icon"></i>
+                    <!-- You can use a local image here or the Unsplash link -->
+                    <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=600&auto=format&fit=crop" alt="Cloud Services" onerror="this.style.display='none'">
+                    <div class="featured-icon"><i class="fas fa-cloud"></i></div>
+                </div>
+                <div class="featured-body">
+                    <h4>Cloud Services (Azure / AWS)</h4>
+                    <p>Cloud migration, hybrid cloud, identity, monitoring, and cost optimization.</p>
+                    <span class="featured-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose <span>Kliff Infrastructure</span></h2>
+        <p class="section-subtitle">Physical and cloud expertise — one partner for your entire technology stack</p>
+        <div class="why-grid">
+            <div class="why-item"><i class="fas fa-bolt"></i><h4>Top Efficiency</h4><p>We value your time and deliver on schedule</p></div>
+            <div class="why-item"><i class="fas fa-tag"></i><h4>Fair Pricing</h4><p>Transparent, competitive, no hidden costs</p></div>
+            <div class="why-item"><i class="fas fa-thumbs-up"></i><h4>Satisfactory Work</h4><p>Quality guaranteed with 90-day warranty</p></div>
+            <div class="why-item"><i class="fas fa-cloud"></i><h4>Cloud-Ready</h4><p>Azure and AWS certified skills</p></div>
+            <div class="why-item"><i class="fas fa-code"></i><h4>Automation-First</h4><p>Python, PowerShell, Terraform, Ansible</p></div>
+            <div class="why-item"><i class="fas fa-shield-alt"></i><h4>Security-Focused</h4><p>Identity, network, and endpoint protection</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Banner -->
+<section class="stats-banner">
+    <div class="container">
+        <div class="stats-banner-grid">
+            <div class="stats-banner-item"><h3>1,035+</h3><p>Cameras Maintained</p></div>
+            <div class="stats-banner-item"><h3>147+</h3><p>Network Racks Serviced</p></div>
+            <div class="stats-banner-item"><h3>154+</h3><p>Switches Maintained</p></div>
+            <div class="stats-banner-item"><h3>236+</h3><p>ODFs Inspected</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-home">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Ready to Build Your Technology Infrastructure?</h2>
+            <p>Whether you need a camera installed, a network built, or your business migrated to the cloud — we're your one-stop technology partner. Free consultation and detailed quotation within 24 hours.</p>
+            <a href="contact.html" class="btn btn-primary">Request Free Quote →</a>
+        </div>
     </div>
 </section>
 
@@ -330,23 +886,31 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-col">
-                <h4>Kliff Inf.</h4>
-                <p>Professional ICT infrastructure services with guaranteed quality, fair pricing, and regulatory compliance.</p>
+                <h4>Kliff Infrastructure</h4>
+                <p>Physical and cloud IT services with guaranteed quality, fair pricing, and regulatory compliance. Serving homes, businesses, and industries across Ghana.</p>
             </div>
             <div class="footer-col">
                 <h4>Quick Links</h4>
                 <a href="index.html">Home</a>
                 <a href="services.html">Services</a>
+                <a href="projects.html">Projects</a>
                 <a href="about.html">About</a>
                 <a href="contact.html">Contact</a>
             </div>
             <div class="footer-col">
-                <h4>Our Services</h4>
+                <h4>Physical Services</h4>
                 <a href="services/cctv.html">CCTV Installation</a>
                 <a href="services/fiber.html">Fiber Optic</a>
                 <a href="services/network.html">Network Setup</a>
                 <a href="services/starlink.html">Starlink</a>
                 <a href="services/ups.html">UPS Installation</a>
+            </div>
+            <div class="footer-col">
+                <h4>Cloud & Automation</h4>
+                <a href="services/cloud.html">Azure & AWS</a>
+                <a href="services/automation.html">Automation & DevOps</a>
+                <a href="services/security.html">Security & Compliance</a>
+                <a href="services/ai-operations.html">AI-Assisted IT</a>
             </div>
             <div class="footer-col">
                 <h4>Contact</h4>
@@ -372,35 +936,24 @@
     (function() {
         'use strict';
         
-        // Get the parallax background element
         const parallaxBg = document.getElementById('parallaxBg');
         let ticking = false;
-        let lastScrollY = 0;
-        let currentTranslate = 0;
         
-        // Function to update parallax position
         function updateParallax() {
             const scrollY = window.scrollY;
             const windowHeight = window.innerHeight;
             const heroHeight = document.querySelector('.hero').offsetHeight;
-            
-            // Calculate how much to move the background
-            // Only move within the visible range of the hero section
             const maxScroll = heroHeight - windowHeight;
-            const progress = Math.min(scrollY / maxScroll, 1);
             
-            // Move the background at a slower speed (parallax effect)
-            // Range: 0% to 20% of the extra height
+            if (maxScroll <= 0) return;
+            
+            const progress = Math.min(scrollY / maxScroll, 1);
             const translateY = progress * 20;
             
-            // Apply the transform
             parallaxBg.style.transform = `translateY(${-translateY}%)`;
-            
-            lastScrollY = scrollY;
             ticking = false;
         }
         
-        // Throttled scroll handler
         function onScroll() {
             if (!ticking) {
                 window.requestAnimationFrame(function() {
@@ -411,21 +964,9 @@
             }
         }
         
-        // Initial position
-        function initParallax() {
-            updateParallax();
-        }
-        
-        // Add scroll listener
         window.addEventListener('scroll', onScroll, { passive: true });
-        
-        // Update on resize
-        window.addEventListener('resize', function() {
-            initParallax();
-        }, { passive: true });
-        
-        // Initialize
-        initParallax();
+        window.addEventListener('resize', updateParallax, { passive: true });
+        updateParallax();
         
     })();
 </script>

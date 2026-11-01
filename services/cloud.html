@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Microsoft Azure and AWS Cloud Services in Ghana. Cloud migration, hybrid cloud, identity management, and cost optimization by Kliff Infrastructure.">
+    <meta name="keywords" content="Azure Ghana, AWS Ghana, Cloud Migration, Hybrid Cloud, Entra ID, Cloud Services">
+    <meta name="author" content="Kliff Infrastructure & Technology Company">
+    <title>Cloud Services (Azure / AWS) | Kliff Infrastructure</title>
+    
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* ============================================
+           GLOBAL COLOR OVERRIDES - DARK PREMIUM THEME
+           ============================================ */
+        :root {
+            --bg-main: #0f172a;      
+            --bg-alt: #1e293b;       
+            --card-bg: #1e293b;      
+            --text-main: #e2e8f0;    
+            --text-muted: #94a3b8;   
+            --border-color: rgba(255, 255, 255, 0.08); 
+        }
+
+        /* ---------- HERO ---------- */
+        .service-hero {
+            background: linear-gradient(135deg, #0a2647 0%, #1a3a5f 100%);
+            padding: 140px 0 60px;
+            color: white;
+            text-align: center;
+        }
+        .service-hero h1 { font-size: 2.5rem; margin-bottom: 16px; }
+        .service-hero h1 span { color: var(--accent-gold); }
+        .service-hero p { max-width: 700px; margin: 0 auto; opacity: 0.9; font-size: 1.1rem; }
+        
+        /* ---------- HERO VISUAL (No Photo, just Icons) ---------- */
+        .cloud-hero-visual {
+            margin: 40px 0;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(10, 38, 71, 0.8), rgba(30, 41, 59, 0.9));
+            border: 1px solid var(--border-color);
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .cloud-hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(232,185,49,0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .cloud-hero-visual i {
+            font-size: 6rem;
+            color: var(--accent-gold);
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+            transition: transform 0.3s;
+        }
+        .cloud-hero-visual i:hover {
+            transform: scale(1.1);
+        }
+        
+        /* ---------- FEATURES ---------- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .feature-item {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        .feature-item:hover { 
+            border-color: var(--accent-gold); 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .feature-item i { font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 15px; }
+        .feature-item h4 { color: white; margin-bottom: 8px; }
+        .feature-item p { color: var(--text-muted); font-size: 0.9rem; }
+        
+        /* ---------- CLOUD SERVICES LIST ---------- */
+        .cloud-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .cloud-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-gold);
+            transition: all 0.3s;
+        }
+        .cloud-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-color: var(--accent-gold);
+        }
+        .cloud-card i {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+        .cloud-card h4 { color: white; margin-bottom: 10px; font-size: 1.2rem; }
+        .cloud-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+        
+        /* ---------- BENEFITS ---------- */
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .benefit-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent-gold);
+            text-align: center;
+        }
+        .benefit-card h4 { color: white; margin-bottom: 8px; }
+        .benefit-card p { color: var(--text-muted); font-size: 0.9rem; }
+        
+        /* ---------- CTA ---------- */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+            color: white;
+            text-align: center;
+            border-radius: 24px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .cta-section h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .cta-section p { color: var(--text-main); margin-bottom: 25px; }
+        .cta-section .btn { background: var(--accent-gold); color: var(--primary-blue); }
+        .cta-section .btn:hover { background: var(--accent-gold-dark); transform: translateY(-2px); }
+        
+        /* Base Navbar/Footer override */
+        .navbar { background: var(--white); position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: var(--shadow-sm); }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; }
+        .logo { font-size: 1.6rem; font-weight: 800; text-decoration: none; letter-spacing: -0.5px; }
+        .logo .klif { color: var(--primary-blue); }
+        .logo .ftc { color: var(--accent-gold); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.2s ease; }
+        .nav-links a:hover { color: var(--accent-gold); }
+        .nav-cta { background: var(--accent-gold); padding: 8px 20px; border-radius: 40px; color: var(--primary-blue) !important; }
+        .menu-toggle { display: none; font-size: 1.6rem; cursor: pointer; }
+        .dropdown { position: relative; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 260px; border-radius: 12px; box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.25s ease; z-index: 100; padding: 10px 0; }
+        .dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu li { display: block; }
+        .dropdown-menu a { display: block; padding: 10px 20px; font-size: 0.85rem; transition: all 0.2s; }
+        .dropdown-menu a:hover { background: #f1f5f9; color: var(--accent-gold); }
+        .dropdown-menu .menu-label { padding: 8px 20px 4px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-gold); font-weight: 700; }
+        
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 60px 0; background: var(--bg-main); }
+        .section-title { font-size: 2rem; text-align: center; margin-bottom: 12px; color: white; }
+        .section-title span { color: var(--accent-gold); }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 48px; font-size: 1.1rem; }
+        
+        .footer { background: var(--primary-blue); color: #a0b4c8; padding: 60px 0 24px; margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: white; margin-bottom: 20px; }
+        .footer-col a { color: #a0b4c8; text-decoration: none; display: block; margin: 10px 0; font-size: 0.9rem; }
+        .footer-col a:hover { color: var(--accent-gold); }
+        .footer-bottom { text-align: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; }
+        .floating-contact { position: fixed; bottom: 30px; right: 30px; z-index: 999; }
+        .floating-contact a { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; background: var(--accent-gold); color: var(--primary-blue); border-radius: 50%; text-decoration: none; box-shadow: var(--shadow-lg); transition: all 0.25s ease; }
+        .floating-contact a:hover { transform: scale(1.1); }
+        
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 20px; text-align: center; gap: 16px; box-shadow: var(--shadow-md); }
+            .nav-links.active { display: flex; }
+            .dropdown-menu { position: static; box-shadow: none; opacity: 1; visibility: visible; transform: none; display: none; }
+            .dropdown:hover .dropdown-menu { display: block; }
+            .service-hero h1 { font-size: 2rem; }
+            .cloud-hero-visual { height: 200px; gap: 20px; }
+            .cloud-hero-visual i { font-size: 4rem; }
+            .cta-section { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <a href="../index.html" class="logo">
+            <span class="klif">KLIFF </span><span class="ftc">INFRASTRUCTURE</span>
+        </a>
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="../services.html" class="active">Services <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><div class="menu-label">Physical Infrastructure</div></li>
+                    <li><a href="cctv.html">CCTV Installation</a></li>
+                    <li><a href="fiber.html">Fiber Optic Work</a></li>
+                    <li><a href="network.html">Network Installation</a></li>
+                    <li><a href="starlink.html">Starlink Installation</a></li>
+                    <li><a href="computer-printer.html">Computer & Printer</a></li>
+                    <li><a href="ups.html">UPS Installation</a></li>
+                    <li><div class="menu-label">Cloud & Automation</div></li>
+                    <li><a href="cloud.html">Cloud Services (Azure / AWS)</a></li>
+                    <li><a href="automation.html">Automation & DevOps</a></li>
+                    <li><a href="security.html">Security & Compliance</a></li>
+                    <li><a href="ai-operations.html">AI-Assisted IT</a></li>
+                </ul>
+            </li>
+            <li><a href="../projects.html">Projects</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../contact.html" class="nav-cta">Get Quote</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="service-hero">
+    <div class="container">
+        <h1>Cloud Services <span>(Azure / AWS)</span></h1>
+        <p>Microsoft Azure and AWS — migration, hybrid cloud, identity, monitoring, and cost optimization for Ghanaian businesses.</p>
+    </div>
+</section>
+
+<!-- Hero Visual (Icons) -->
+<div class="container">
+    <div class="cloud-hero-visual">
+        <i class="fab fa-microsoft" title="Microsoft Azure"></i>
+        <i class="fas fa-cloud" title="Cloud Infrastructure"></i>
+        <i class="fab fa-aws" title="Amazon Web Services"></i>
+    </div>
+</div>
+
+<!-- Features -->
+<section class="section" style="padding-top: 40px;">
+    <div class="container">
+        <h2 class="section-title">Why Move to the <span>Cloud?</span></h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fas fa-chart-line"></i>
+                <h4>Scalability</h4>
+                <p>Scale resources up or down instantly as your business grows</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Security</h4>
+                <p>Enterprise-grade security, compliance, and data protection</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-coins"></i>
+                <h4>Cost Efficiency</h4>
+                <p>Pay only for what you use — no upfront hardware costs</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-globe"></i>
+                <h4>Accessibility</h4>
+                <p>Access your data and applications from anywhere in the world</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Breakdown -->
+<section class="section" style="background: var(--bg-alt);">
+    <div class="container">
+        <h2 class="section-title">Our Cloud <span>Services</span></h2>
+        <p class="section-subtitle">Comprehensive cloud solutions tailored for your business needs</p>
+        
+        <div class="cloud-services-grid">
+            <div class="cloud-card">
+                <i class="fab fa-microsoft"></i>
+                <h4>Microsoft Azure</h4>
+                <p>Azure foundations, Virtual Machines, storage, VNets, NSGs, Entra ID (Azure AD), RBAC, MFA, Azure Monitor, and cost optimization.</p>
+            </div>
+            
+            <div class="cloud-card">
+                <i class="fab fa-aws"></i>
+                <h4>AWS Cloud</h4>
+                <p>EC2, S3, VPC, IAM, CloudWatch, Route 53 — scalable, secure, and cost-effective cloud solutions built on Amazon Web Services.</p>
+            </div>
+            
+            <div class="cloud-card">
+                <i class="fas fa-exchange-alt"></i>
+                <h4>Cloud Migration</h4>
+                <p>Assess, plan, and migrate on-premises workloads (servers, databases, applications) to Azure or AWS with minimal downtime.</p>
+            </div>
+            
+            <div class="cloud-card">
+                <i class="fas fa-network-wired"></i>
+                <h4>Hybrid Cloud</h4>
+                <p>Connect your on-premises infrastructure to Azure or AWS securely using VPNs, ExpressRoute, and hybrid identity solutions.</p>
+            </div>
+            
+            <div class="cloud-card">
+                <i class="fas fa-user-shield"></i>
+                <h4>Identity & Access</h4>
+                <p>Implement Entra ID, Single Sign-On (SSO), Multi-Factor Authentication (MFA), and strict Role-Based Access Control (RBAC).</p>
+            </div>
+            
+            <div class="cloud-card">
+                <i class="fas fa-chart-pie"></i>
+                <h4>Cost Optimization</h4>
+                <p>Analyze your cloud spend, right-size your resources, and implement strategies to reduce your monthly cloud bill.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Why Choose Kliff for <span>Cloud?</span></h2>
+        <div class="benefit-grid">
+            <div class="benefit-card">
+                <h4>Certified Engineers</h4>
+                <p>Our team holds Microsoft and AWS certifications, ensuring best-practice deployments.</p>
+            </div>
+            <div class="benefit-card">
+                <h4>Zero Downtime Migration</h4>
+                <p>We plan and execute migrations carefully to keep your business running during the transition.</p>
+            </div>
+            <div class="benefit-card">
+                <h4>Local Support</h4>
+                <p>We are a Ghanaian company, providing local support and understanding local business challenges.</p>
+            </div>
+            <div class="benefit-card">
+                <h4>Security First</h4>
+                <p>We deploy with security at the core, ensuring your cloud environment is locked down from day one.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="container">
+    <div class="cta-section">
+        <h3>Ready to Move to the Cloud?</h3>
+        <p>Request a free cloud assessment. We'll evaluate your current infrastructure and provide a detailed migration plan and quotation.</p>
+        <a href="../contact.html" class="btn">Get Free Cloud Assessment →</a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Kliff Infrastructure</h4><p>Physical and cloud IT services with guaranteed quality, fair pricing, and regulatory compliance.</p></div>
+            <div class="footer-col"><h4>Quick Links</h4><a href="../index.html">Home</a><a href="../services.html">Services</a><a href="../projects.html">Projects</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></div>
+            <div class="footer-col"><h4>Physical Services</h4><a href="cctv.html">CCTV Installation</a><a href="fiber.html">Fiber Optic</a><a href="network.html">Network Setup</a><a href="starlink.html">Starlink</a><a href="ups.html">UPS Installation</a></div>
+            <div class="footer-col"><h4>Cloud & Automation</h4><a href="cloud.html">Azure & AWS</a><a href="automation.html">Automation & DevOps</a><a href="security.html">Security & Compliance</a><a href="ai-operations.html">AI-Assisted IT</a></div>
+            <div class="footer-col"><h4>Contact</h4><a href="tel:0554850876">📞 055-485-0876</a><a href="mailto:klifftc@gmail.com">✉️ klifftc@gmail.com</a><a href="#">📍 Takoradi & Accra, Ghana</a></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2024 Kliff Infrastructure & Technology Company. All rights reserved. | Registered in Ghana</p></div>
+    </div>
+</footer>
+
+<div class="floating-contact"><a href="tel:0554850876"><i class="fas fa-phone-alt"></i></a></div>
+
+<script src="../js/main.js"></script>
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle) { menuToggle.addEventListener('click', () => navLinks.classList.toggle('active')); }
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+</script>
+</body>
+</html>
